@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閱讀小學堂 - 快樂看課文</title>
+    <style>
+        /* 整體風格設定 */
+        :root {
+            --main-bg: #f0f9ff;
+            --accent-orange: #ff9f43;
+            --accent-green: #2ecc71;
+            --text-dark: #2c3e50;
+            --card-white: #ffffff;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 標題區 */
+        .hero {
+            width: 100%;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-orange);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 { font-size: 3rem; margin: 0; text-shadow: 2px 2px 0px rgba(0,0,0,0.2); }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* 內容容器 */
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 40px 0;
+        }
+
+        /* 課文內容區 */
+        .article-card {
+            background: var(--card-white);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            line-height: 2;
+            font-size: 1.25rem;
+        }
+
+        .article-header {
+            border-bottom: 2px dashed #ddd;
+            margin-bottom: 20px;
+            color: var(--accent-green);
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 5px solid var(--accent-orange);
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #666;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .lesson-img {
+            width: 100%;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        /* 測驗區 */
+        .quiz-container {
+            margin-top: 50px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            border: 4px solid var(--accent-green);
+        }
+
+        .quiz-title {
+            text-align: center;
+            color: var(--accent-green);
+            font-size: 1.8rem;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .options button:hover {
+            background: #e8f5e9;
+            border-color: var(--accent-green);
+        }
+
+        .feedback {
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .correct { color: #27ae60; background: #eafaf1; border: 1px solid #27ae60; }
+        .wrong { color: #e74c3c; background: #fdedec; border: 1px solid #e74c3c; }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>🌳 閱讀森林探險隊</h1>
+        <p>準備好你的好奇心，讓我們一起進入文字的世界！</p>
+    </section>
+
+    <div class="container">
+        <article class="article-card">
+            <h2 class="article-header">第一課：森林的音樂會</h2>
+            
+            <p>清晨，當第一縷陽光穿過樹梢，森林就熱鬧了起來。小溪叮叮咚咚地敲著鼓，風兒輕輕吹過葉片，發出沙沙的聲響。</p>
+            
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="森林圖片" class="lesson-img">
+
+            <div class="highlight-box">
+                💡 <strong>小發現：</strong> 作者把小溪的聲音比喻成「敲鼓」，這就是擬人法喔！讓森林聽起來真的像有音樂家在表演。
+            </div>
+
+            <p>蟬兒在枝頭上引領合唱，五色鳥也亮起嗓子，滴滴滴、咕咕咕地唱著。這是一場不用門票的音樂會，只要你靜下心來，就能聽到大自然最美妙的旋律。</p>
+        </article>
+
+        <div class="quiz-container">
+            <h2 class="quiz-title">✏️ 閱讀大挑戰 (5 題)</h2>
+
+            <div class="question" id="q1">
+                <p><strong>1. 音樂會是在什麼時候開始的？</strong></p>
+                <div class="options">
+                    <button onclick="check(1, 'A', '答錯囉，再看一次第一句話。')">A. 漆黑的夜晚</button>
+                    <button onclick="check(1, 'B', '太棒了！太陽剛升起的清晨最熱鬧。✨')">B. 陽光穿過樹梢的清晨</button>
+                    <button onclick="check(1, 'C', '太陽下山時大家要休息囉。')">C. 昏暗的黃昏</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" id="q2">
+                <p><strong>2. 課文裡說誰在森林裡「敲鼓」？</strong></p>
+                <div class="options">
+                    <button onclick="check(2, 'A', '沒錯！叮叮咚咚的水聲就像鼓聲。🥁')">A. 小溪</button>
+                    <button onclick="check(2, 'B', '風兒是發出沙沙聲喔。')">B. 風兒</button>
+                    <button onclick="check(2, 'C', '蟬兒是在合唱喔！')">C. 蟬兒</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" id="q3">
+                <p><strong>3. 誰在音樂會中負責「合唱」？</strong></p>
+                <div class="options">
+                    <button onclick="check(3, 'A', '答對了！蟬兒正在樹上大合唱呢。🎶')">A. 蟬兒</button>
+                    <button onclick="check(3, 'B', '小溪是負責敲鼓的。')">B. 小溪</button>
+                    <button onclick="check(3, 'C', '五色鳥是獨唱家喔。')">C. 五色鳥</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" id="q4">
+                <p><strong>4. 參加這場音樂會需要買門票嗎？</strong></p>
+                <div class="options">
+                    <button onclick="check(4, 'A', '自然之美是無價且免費的喔！')">A. 需要，要給一百元</button>
+                    <button onclick="check(4, 'B', '完全正確！只要靜心就能聽見。💎')">B. 不需要，只要靜下心</button>
+                    <button onclick="check(4, 'C', '文中說不用票喔。')">C. 需要用果實換</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="question" id="q5">
+                <p><strong>5. 這篇文章主要想告訴我們什麼？</strong></p>
+                <div class="options">
+                    <button onclick="check(5, 'A', '雖然很有趣，但不是重點。')">A. 蟬兒很吵</button>
+                    <button onclick="check(5, 'B', '這只是文中一小部分。')">B. 太陽很溫暖</button>
+                    <button onclick="check(5, 'C', '你真聰明！大自然處處是美妙音樂。🌈')">C. 大自然處處有美妙的聲音</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>設計者：Gemini 教學助手 | 祝你有個愉快的一天！</p>
+    </footer>
+
+    <script>
+        function check(qNum, choice, msg) {
+            const qDiv = document.getElementById('q' + qNum);
+            const feedback = qDiv.querySelector('.feedback');
+            const answers = { 1: 'B', 2: 'A', 3: 'A', 4: 'B', 5: 'C' };
+
+            feedback.style.display = 'block';
+            feedback.innerHTML = msg;
+
+            if (choice === answers[qNum]) {
+                feedback.className = 'feedback correct';
+                // 答對後變色效果
+            } else {
+                feedback.className = 'feedback wrong';
+            }
+        }
+    </script>
+</body>
+</html>
